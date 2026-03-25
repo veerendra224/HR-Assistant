@@ -4,12 +4,6 @@ An enterprise-grade HR chatbot backend built with **FastAPI** and a clean layere
 
 ---
 
-## Getting a Gemini API Key
-
-Get your free key (no credit card required) at: **https://aistudio.google.com/app/apikey**
-
----
-
 ## Architecture Overview
 
 ```
@@ -230,3 +224,45 @@ Override via env var: `$env:GEMINI_MODEL="gemini-2.0-flash-lite"`
 | Zoho client | Mocked HTTP | Real OAuth token in `.env` |
 | LLM | Gemini 2.0 Flash Lite (free) | Gemini 2.0 Flash / Pro |
 | Deployment | `uvicorn` single process | Gunicorn + multiple workers |
+---
+
+## References
+
+This project design is inspired by modern research and industry practices in agentic systems, tool-use LLMs, and modular backend architectures.
+---
+
+### Model Context Protocol (MCP)
+- Anthropic, *Model Context Protocol (MCP) Specification*  
+  https://github.com/anthropics/mcp
+
+- MCP Design Concept: Standardized tool interfaces using JSON Schema for interoperable agent systems
+
+---
+
+### System Architecture & Backend Design
+- Fowler, *Patterns of Enterprise Application Architecture*  
+- Clean Architecture principles (Uncle Bob)
+
+- FastAPI Documentation  
+  https://fastapi.tiangolo.com/
+
+---
+
+### Rate Limiting & API Behavior
+- Google AI, *Gemini API Rate Limits*  
+  https://ai.google.dev/gemini-api/docs/rate-limits
+
+---
+
+## Notes on Implementation
+
+- The system follows a **layered architecture** with strict separation of concerns:
+  API → Orchestration → Agent → Tools → Services → Integrations → Memory
+
+- Tool interfaces are designed to be **MCP-compatible**, enabling future migration to MCP servers without changing business logic.
+
+- External dependencies (Zoho, LLM) are **mocked in tests**, ensuring reproducibility and independence from third-party APIs.
+
+- Gemini is used as the LLM provider for **ease of local testing and reduced setup friction**.
+
+---
