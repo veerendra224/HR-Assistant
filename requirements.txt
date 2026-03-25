@@ -1,0 +1,28 @@
+# Core framework
+# fastapi 0.115.x allows starlette>=0.40.0 which crosses the fix boundary.
+# fastapi 0.111.0 hard-capped starlette<0.38.0 where the warning still existed.
+fastapi>=0.115.0,<0.116.0
+uvicorn[standard]==0.29.0
+# starlette 0.41.0+ rewrote formparsers.py to use python_multipart directly,
+# eliminating the PendingDeprecationWarning entirely.
+starlette>=0.41.0,<0.42.0
+
+# Data validation
+pydantic==2.7.4
+pydantic-settings==2.2.1
+
+# Google Gemini SDK — requires httpx>=0.28.1 and anyio>=4.8.0
+google-genai>=1.5.0
+
+# HTTP client — must be >=0.28.1 to satisfy google-genai (0.27.0 conflicts!)
+httpx>=0.28.1,<1.0.0
+
+# Form parsing (fixes starlette PendingDeprecationWarning: use `import python_multipart`)
+python-multipart>=0.0.9,<1.0.0
+
+# Async runtime — must be >=4.8.0 to satisfy google-genai (4.3.0 conflicts!)
+anyio>=4.8.0,<5.0.0
+
+# Testing
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
